@@ -111,3 +111,64 @@
     animation: none;
   }
 }
+
+/*
+  css/webflow.css sets ".w-nav-button:focus { outline: 0; }" (present in the
+  original Webflow export). That rule was effectively dead there, since a
+  plain <div> isn't keyboard-focusable without a tabindex. js/nav.js now
+  makes the mobile-menu button a real, keyboard-operable control
+  (role="button" + tabindex="0"), which means that pre-existing rule would
+  now suppress the focus indicator for keyboard users with nothing to
+  replace it. Restored here with :focus-visible so it only shows for
+  keyboard/assistive-tech focus, not mouse clicks, and does not change the
+  button's default mouse-interaction appearance.
+*/
+.menu-button:focus-visible {
+  outline: 2px solid var(--grand-orange, #ff914d);
+  outline-offset: 2px;
+}
+
+/*
+  index.html and detail_product.html each had a second <h1> element
+  (.cta-heading) below the page's real, primary <h1> — an invalid heading
+  hierarchy carried over from the original Webflow export. Retagged to
+  <h2> in the HTML. sindcom.webflow.css's base h1/h2 element selectors
+  differ only in margin-bottom (10px vs 20px) that .cta-heading's own
+  class rule doesn't already override, so that one property is restored
+  here to keep the rendered result pixel-identical to the original.
+*/
+.cta-heading {
+  margin-bottom: 10px;
+}
+
+/*
+  Standard visually-hidden utility: keeps text available to screen readers
+  without affecting sighted layout. Used on 401.html's password field,
+  which only had a placeholder (not a real accessible label) in the
+  original export.
+*/
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/*
+  webflow.css's global "img { max-width: 100% }" rule (present in the
+  original export) has no matching "height: auto". Explicit width/height
+  HTML attributes were added to every content <img> in this optimization
+  pass to reserve layout space and prevent CLS, but without this rule the
+  browser scales width down responsively while leaving height pinned to
+  the literal HTML attribute value, distorting the image. This restores
+  proportional scaling for exactly the images that now carry both
+  attributes, matching the original (pre-attribute) rendering behavior.
+*/
+img[width][height] {
+  height: auto;
+}

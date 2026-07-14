@@ -1,0 +1,85 @@
+# SINDCOM static site - Apache configuration
+# Domain (from https://www.sindcom.com.mx/, provided by the site owner):
+#   canonical host = www.sindcom.com.mx, canonical scheme = https
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1) Force HTTPS
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # 2) Force the www host (this project's internal links and the sitemap
+  #    both assume https://www.sindcom.com.mx/ as canonical). If the site
+  #    is actually meant to run non-www, delete this block and swap
+  #    "www.sindcom.com.mx" for "sindcom.com.mx" in robots.txt/sitemap.xml
+  #    and every <link rel="canonical">/og:url tag instead.
+  RewriteCond %{HTTP_HOST} !^www\.sindcom\.com\.mx$ [NC]
+  RewriteCond %{HTTP_HOST} !^$
+  RewriteRule ^ https://www.sindcom.com.mx%{REQUEST_URI} [L,R=301]
+
+  # 3) Optional clean-URL fallback: every internal link in this project
+  #    already points at an explicit .html file (e.g. nosotros.html), which
+  #    needs no rewrite rule to work on Apache. This block is an extra
+  #    safety net ONLY for the case where the previous Webflow-hosted site
+  #    published extension-less URLs (Webflow's default, e.g. /nosotros)
+  #    that may already be indexed by search engines or linked externally.
+  #    It is commented out because this could not be verified against the
+  #    live site from this environment (see MIGRATION_NOTES.md) - confirm
+  #    the old URL pattern before enabling.
+  #
+  # RewriteCond %{REQUEST_FILENAME} !-f
+  # RewriteCond %{REQUEST_FILENAME} !-d
+  # RewriteCond %{REQUEST_FILENAME}\.html -f
+  # RewriteRule ^([^.]+)$ $1.html [L]
+</IfModule>
+
+# 404s
+ErrorDocument 404 /404.html
+
+# Don't let Apache list directory contents when there's no index file
+<IfModule mod_autoindex.c>
+  Options -Indexes
+</IfModule>
+
+# Default charset for text files
+AddDefaultCharset UTF-8
+
+# Compression - safe for a static HTML/CSS/JS/SVG site, no effect on
+# already-compressed formats (jpg/png/woff2 are left alone on purpose,
+# recompressing them wastes CPU for no size benefit)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/x-javascript
+  AddOutputFilterByType DEFLATE application/xml application/rss+xml
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# Browser caching for static assets. HTML is intentionally excluded (no
+# cache directive below matches .html) so page edits show up immediately
+# without visitors needing a hard refresh.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpg "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+
+# Conservative security headers. Deliberately does NOT set a
+# Content-Security-Policy or Strict-Transport-Security here — both are easy
+# to get wrong on a first deploy (CSP can silently block the site's own
+# fonts/scripts; HSTS can lock visitors out of the domain over HTTP for
+# months if the certificate ever lapses) and neither is required for a
+# static informational site. Add them deliberately later once HTTPS is
+# confirmed stable, if desired.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>

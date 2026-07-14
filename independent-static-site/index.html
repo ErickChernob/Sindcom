@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <link rel="preload" href="fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/Raleway-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <title>SINDCOM</title>
   <meta content="Descubre en SINDCOM una amplia gama de productos y soluciones integrales para equipamiento industrial, seguridad personal, herramientas para la construcción y el hogar, junto con servicios de asesoramiento y soporte técnico. Confía en nosotros para encontrar todo lo que necesitas para tus proyectos industriales y domésticos. ¡Explora nuestro catálogo hoy mismo!" name="description">
   <link href="https://www.sindcom.com.mx/index.html" rel="canonical">
@@ -10,8 +12,10 @@
   <meta property="og:type" content="website">
   <meta content="https://www.sindcom.com.mx/index.html" property="og:url">
   <meta content="https://www.sindcom.com.mx/images/2.jpg" property="og:image">
+  <meta content="SINDCOM" property="og:site_name">
   <meta content="SINDCOM" name="twitter:title">
   <meta content="Descubre en SINDCOM una amplia gama de productos y soluciones integrales para equipamiento industrial, seguridad personal, herramientas para la construcción y el hogar, junto con servicios de asesoramiento y soporte técnico. Confía en nosotros para encontrar todo lo que necesitas para tus proyectos industriales y domésticos. ¡Explora nuestro catálogo hoy mismo!" name="twitter:description">
+  <meta content="https://www.sindcom.com.mx/images/2.jpg" name="twitter:image">
   <meta content="summary_large_image" name="twitter:card">
   <meta content="width=device-width, initial-scale=1" name="viewport">
   <link href="css/normalize.css" rel="stylesheet" type="text/css">
@@ -33,7 +37,7 @@ body{
   <div class="navbar w-nav" data-collapse="medium" role="banner" id="Navigation">
     <div class="navigation-container">
       <div class="navigation-left">
-        <a href="index.html" aria-current="page" class="brand w-nav-brand w--current"><img src="images/Logo-7.png" width="180" sizes="180px" srcset="images/Logo-7-p-500.png 500w, images/Logo-7-p-800.png 800w, images/Logo-7-p-1080.png 1080w, images/Logo-7-p-1600.png 1600w, images/Logo-7-p-2000.png 2000w, images/Logo-7-p-2600.png 2600w, images/Logo-7.png 2729w" alt="SINDCOM"></a>
+        <a href="index.html" aria-current="page" class="brand w-nav-brand w--current"><img src="images/Logo-7.png" width="180" height="60" sizes="180px" srcset="images/Logo-7-p-500.png 500w, images/Logo-7-p-800.png 800w, images/Logo-7-p-1080.png 1080w, images/Logo-7-p-1600.png 1600w, images/Logo-7-p-2000.png 2000w, images/Logo-7-p-2600.png 2600w, images/Logo-7.png 2729w" alt="SINDCOM"></a>
       </div>
       <div class="navigation-right">
         <div class="menu-button w-nav-button">
@@ -49,6 +53,7 @@ body{
       </div>
     </div>
   </div>
+  <main>
   <div id="Header" class="header">
     <div class="container-flex">
       <div class="hero-content">
@@ -58,13 +63,13 @@ body{
           <a href="catalogo.html" class="button w-button">Ver catálogo</a>
         </div>
       </div>
-      <div class="hero-image-wrap"><img src="images/2.jpg" alt="Equipo industrial y de seguridad SINDCOM" sizes="(max-width: 6000px) 100vw, 6000px" srcset="images/2-p-500.jpg 500w, images/2-p-800.jpg 800w, images/2-p-1080.jpg 1080w, images/2-p-1600.jpg 1600w, images/2-p-2000.jpg 2000w, images/2-p-2600.jpg 2600w, images/2-p-3200.jpg 3200w, images/2.jpg 6000w" class="hero-image reveal-scale reveal-d2"></div>
+      <div class="hero-image-wrap"><img src="images/2.jpg" alt="Equipo industrial y de seguridad SINDCOM" width="6000" height="4000" sizes="(max-width: 6000px) 100vw, 6000px" srcset="images/2-p-500.jpg 500w, images/2-p-800.jpg 800w, images/2-p-1080.jpg 1080w, images/2-p-1600.jpg 1600w, images/2-p-2000.jpg 2000w, images/2-p-2600.jpg 2600w, images/2-p-3200.jpg 3200w, images/2.jpg 6000w" class="hero-image reveal-scale reveal-d2"></div>
     </div>
   </div>
   <div class="content-section-bg">
     <div class="container">
       <div class="w-layout-grid content-grid">
-        <div class="image-block"><img src="images/1.jpg" sizes="(max-width: 1919px) 100vw, 1920px" srcset="images/1-p-500.jpg 500w, images/1-p-800.jpg 800w, images/1-p-1080.jpg 1080w, images/1-p-1600.jpg 1600w, images/1.jpg 1920w" alt="Equipo y herramientas industriales SINDCOM"></div>
+        <div class="image-block"><img src="images/1.jpg" width="1920" height="2880" loading="lazy" sizes="(max-width: 1919px) 100vw, 1920px" srcset="images/1-p-500.jpg 500w, images/1-p-800.jpg 800w, images/1-p-1080.jpg 1080w, images/1-p-1600.jpg 1600w, images/1.jpg 1920w" alt="Equipo y herramientas industriales SINDCOM"></div>
         <div class="content-block bg-text">
           <h2 class="heading">Estamos aquí para ayudarte a alcanzar tus objetivos con eficacia y tranquilidad.</h2>
           <p class="paragraph-2">Nos enorgullece ofrecerte una amplia gama de productos y servicios diseñados para satisfacer todas tus necesidades en el ámbito industrial y doméstico, desde herramientas de construcción de última generación hasta sistemas de seguridad avanzados.</p>
@@ -116,7 +121,7 @@ body{
           <h2 class="heading-6">Únete a nuestra familia de clientes satisfechos</h2>
           <p>Confía en SINDCOM y experimenta la diferencia para obtener soluciones confiables y eficientes que impulsen el éxito de tu negocio y la seguridad de tu hogar hoy mismo.</p>
         </div>
-        <div class="image-block"><img src="images/m3.jpg" sizes="(max-width: 6000px) 100vw, 6000px" srcset="images/m3-p-500.jpg 500w, images/m3-p-800.jpg 800w, images/m3-p-1080.jpg 1080w, images/m3-p-1600.jpg 1600w, images/m3-p-2000.jpg 2000w, images/m3-p-2600.jpg 2600w, images/m3-p-3200.jpg 3200w, images/m3.jpg 6000w" alt="Clientes satisfechos SINDCOM"></div>
+        <div class="image-block"><img src="images/m3.jpg" width="6000" height="4000" loading="lazy" sizes="(max-width: 6000px) 100vw, 6000px" srcset="images/m3-p-500.jpg 500w, images/m3-p-800.jpg 800w, images/m3-p-1080.jpg 1080w, images/m3-p-1600.jpg 1600w, images/m3-p-2000.jpg 2000w, images/m3-p-2600.jpg 2600w, images/m3-p-3200.jpg 3200w, images/m3.jpg 6000w" alt="Clientes satisfechos SINDCOM"></div>
       </div>
     </div>
   </div>
@@ -124,14 +129,15 @@ body{
     <div class="w-layout-grid cta-grid">
       <div class="cta-image"></div>
       <div class="cta-content">
-        <h1 class="cta-heading"><span class="dark-span">Descubre</span> cómo podemos ayudarte a alcanzar tus metas</h1>
+        <h2 class="cta-heading"><span class="dark-span">Descubre</span> cómo podemos ayudarte a alcanzar tus metas</h2>
         <a href="contacto.html" class="button button-space alternate w-button">Contáctanos</a>
       </div>
     </div>
   </div>
+  </main>
   <div class="footer">
     <div class="container footer">
-      <div id="w-node-_67f7db32-28d2-9f37-8b84-a159dcc6da5a-dcc6da57" class="footer-column"><img src="images/Logo-1.png" width="240" sizes="240px" srcset="images/Logo-1-p-500.png 500w, images/Logo-1-p-800.png 800w, images/Logo-1-p-1080.png 1080w, images/Logo-1-p-1600.png 1600w, images/Logo-1-p-2000.png 2000w, images/Logo-1-p-2600.png 2600w, images/Logo-1.png 2729w" alt="SINDCOM" class="footer-logo">
+      <div id="w-node-_67f7db32-28d2-9f37-8b84-a159dcc6da5a-dcc6da57" class="footer-column"><img src="images/Logo-1.png" width="240" height="80" sizes="240px" srcset="images/Logo-1-p-500.png 500w, images/Logo-1-p-800.png 800w, images/Logo-1-p-1080.png 1080w, images/Logo-1-p-1600.png 1600w, images/Logo-1-p-2000.png 2000w, images/Logo-1-p-2600.png 2600w, images/Logo-1.png 2729w" alt="SINDCOM" class="footer-logo">
         <p class="paragraph-4">Soluciones industriales, posibilidades infinitas.</p>
       </div>
       <div id="w-node-_67f7db32-28d2-9f37-8b84-a159dcc6da5e-dcc6da57" class="footer-column">

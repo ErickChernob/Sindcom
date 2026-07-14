@@ -44,3 +44,42 @@ ErrorDocument 404 /404.html
 
 # Default charset for text files
 AddDefaultCharset UTF-8
+
+# Compression - safe for a static HTML/CSS/JS/SVG site, no effect on
+# already-compressed formats (jpg/png/woff2 are left alone on purpose,
+# recompressing them wastes CPU for no size benefit)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/x-javascript
+  AddOutputFilterByType DEFLATE application/xml application/rss+xml
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# Browser caching for static assets. HTML is intentionally excluded (no
+# cache directive below matches .html) so page edits show up immediately
+# without visitors needing a hard refresh.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpg "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+
+# Conservative security headers. Deliberately does NOT set a
+# Content-Security-Policy or Strict-Transport-Security here — both are easy
+# to get wrong on a first deploy (CSP can silently block the site's own
+# fonts/scripts; HSTS can lock visitors out of the domain over HTTP for
+# months if the certificate ever lapses) and neither is required for a
+# static informational site. Add them deliberately later once HTTPS is
+# confirmed stable, if desired.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
