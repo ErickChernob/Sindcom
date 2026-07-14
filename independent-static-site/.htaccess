@@ -1,0 +1,46 @@
+# SINDCOM static site - Apache configuration
+# Domain (from https://www.sindcom.com.mx/, provided by the site owner):
+#   canonical host = www.sindcom.com.mx, canonical scheme = https
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1) Force HTTPS
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # 2) Force the www host (this project's internal links and the sitemap
+  #    both assume https://www.sindcom.com.mx/ as canonical). If the site
+  #    is actually meant to run non-www, delete this block and swap
+  #    "www.sindcom.com.mx" for "sindcom.com.mx" in robots.txt/sitemap.xml
+  #    and every <link rel="canonical">/og:url tag instead.
+  RewriteCond %{HTTP_HOST} !^www\.sindcom\.com\.mx$ [NC]
+  RewriteCond %{HTTP_HOST} !^$
+  RewriteRule ^ https://www.sindcom.com.mx%{REQUEST_URI} [L,R=301]
+
+  # 3) Optional clean-URL fallback: every internal link in this project
+  #    already points at an explicit .html file (e.g. nosotros.html), which
+  #    needs no rewrite rule to work on Apache. This block is an extra
+  #    safety net ONLY for the case where the previous Webflow-hosted site
+  #    published extension-less URLs (Webflow's default, e.g. /nosotros)
+  #    that may already be indexed by search engines or linked externally.
+  #    It is commented out because this could not be verified against the
+  #    live site from this environment (see MIGRATION_NOTES.md) - confirm
+  #    the old URL pattern before enabling.
+  #
+  # RewriteCond %{REQUEST_FILENAME} !-f
+  # RewriteCond %{REQUEST_FILENAME} !-d
+  # RewriteCond %{REQUEST_FILENAME}\.html -f
+  # RewriteRule ^([^.]+)$ $1.html [L]
+</IfModule>
+
+# 404s
+ErrorDocument 404 /404.html
+
+# Don't let Apache list directory contents when there's no index file
+<IfModule mod_autoindex.c>
+  Options -Indexes
+</IfModule>
+
+# Default charset for text files
+AddDefaultCharset UTF-8

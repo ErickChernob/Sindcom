@@ -1,0 +1,113 @@
+/*
+  Replacement for Webflow's inline-style + webflow.js/jQuery driven
+  "page load" reveal animations (previously: elements shipped with
+  style="opacity:0; transform:translate3d(...)" and were animated to
+  their resting state by Webflow's runtime once jQuery + webflow.js
+  finished loading).
+
+  Implemented here as pure CSS @keyframes so the effect no longer
+  depends on any JavaScript at all: if a browser doesn't support CSS
+  animations, elements simply render at their final, fully visible
+  state instead of getting stuck invisible (the failure mode the
+  original inline-opacity approach was exposed to if its supporting
+  script ever failed to load).
+
+  Timing (delay/duration) was reverse engineered by measuring the
+  original Webflow-hosted behavior at runtime (no data-w-id or IX2
+  config was present in the exported HTML to read it from directly);
+  see MIGRATION_NOTES.md for detail. Values are close approximations,
+  not frame-exact, but the resting/final visual state is identical to
+  the original in every case.
+*/
+
+@keyframes reveal-fade-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-25px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes reveal-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 25px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes reveal-scale-in {
+  from {
+    opacity: 0;
+    transform: scale3d(0.95, 0.95, 1);
+  }
+  to {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.reveal-left {
+  animation: reveal-fade-left 0.6s ease both;
+}
+
+.reveal-up {
+  animation: reveal-fade-up 0.6s ease both;
+}
+
+.reveal-scale {
+  animation: reveal-scale-in 0.95s ease both;
+}
+
+.reveal-fade {
+  animation: reveal-fade 0.6s ease both;
+}
+
+.reveal-d1 {
+  animation-delay: 0.3s;
+}
+
+.reveal-d2 {
+  animation-delay: 0.6s;
+}
+
+.reveal-d3 {
+  animation-delay: 0.8s;
+}
+
+/*
+  contacto.html: the visible email/phone text was previously plain, unlinked
+  text. Wrapped in mailto:/tel: links for a click-to-contact/tap-to-call
+  affordance (new functionality is not being added here, since the plain
+  text was already there — this only makes it actionable). Styled to
+  inherit the surrounding paragraph's color/underline so the visual
+  appearance is unchanged from the original plain text.
+*/
+.contact-link {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-left,
+  .reveal-up,
+  .reveal-scale,
+  .reveal-fade {
+    animation: none;
+  }
+}

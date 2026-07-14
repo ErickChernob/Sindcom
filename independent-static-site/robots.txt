@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+# Leftover Webflow Ecommerce/CMS template pages kept only so their URLs
+# don't 404 outright if already indexed or linked somewhere; they carry
+# no real content and are not part of the site's navigation. Each also
+# sets <meta name="robots" content="noindex, nofollow"> itself — this
+# Disallow block is defense in depth, not the only mechanism.
+Disallow: /401.html
+Disallow: /checkout.html
+Disallow: /paypal-checkout.html
+Disallow: /order-confirmation.html
+Disallow: /detail_category.html
+Disallow: /detail_product.html
+Disallow: /detail_sku.html
+
+Sitemap: https://www.sindcom.com.mx/sitemap.xml
